@@ -272,13 +272,10 @@ def resolve_reproject_src_candidates(src, project_path, project_name, platforms,
         for token, value in replacements.items():
             resolved = resolved.replace(token, value)
 
-        resolved = os.path.normpath(resolved)
+        resolved = os.path.normpath(os.path.join(project_path, resolved))
         if resolved not in seen:
             seen.add(resolved)
             candidates.append(resolved)
-
-    if not candidates:
-        candidates.append(os.path.normpath(normalized))
 
     return candidates
 
